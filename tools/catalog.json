@@ -1,0 +1,104 @@
+{
+  "services": [
+    {
+      "id": "ec2",
+      "name": "Amazon EC2",
+      "category": "Compute",
+      "summary": "Resizable compute capacity in the cloud with full OS-level control.",
+      "key_features": [
+        "Virtual servers with many instance families",
+        "Auto Scaling and Load Balancing integration",
+        "On-Demand, Reserved, and Spot pricing models"
+      ],
+      "pricing_model": "On-demand, reserved, and spot instance pricing by instance-hour/second.",
+      "pricing_notes": "Pay for instance runtime, storage, and data transfer; discounts via Savings Plans and RIs.",
+      "free_tier": {
+        "available": true,
+        "summary": "750 hours/month of t2.micro or t3.micro for 12 months (selected regions).",
+        "limits": {
+          "Instance hours": "750 per month"
+        }
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/ec2/",
+        "console": "https://console.aws.amazon.com/ec2/home"
+      }
+    },
+    {
+      "id": "s3",
+      "name": "Amazon S3",
+      "category": "Storage",
+      "summary": "Object storage for any amount of data.",
+      "key_features": [
+        "Durable, highly available object storage",
+        "Multiple storage classes (Standard, IA, Glacier)",
+        "Lifecycle policies and event notifications"
+      ],
+      "pricing_model": "Per-GB-month stored, per request, and data transfer out.",
+      "pricing_notes": "Storage, requests, and data transfer each contribute to cost. Different classes vary.",
+      "free_tier": {
+        "available": true,
+        "summary": "5 GB of S3 Standard storage, 20,000 GET and 2,000 PUT requests for 12 months.",
+        "limits": {
+          "Storage": "5 GB",
+          "GET": "20,000 requests",
+          "PUT": "2,000 requests"
+        }
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/s3/",
+        "console": "https://s3.console.aws.amazon.com/s3/home"
+      }
+    },
+    {
+      "id": "rds",
+      "name": "Amazon RDS",
+      "category": "Database",
+      "summary": "Managed relational databases for MySQL, PostgreSQL, SQL Server, and more.",
+      "key_features": [
+        "Managed backups and automated patching",
+        "Multi-AZ deployments for high availability",
+        "Read replicas for read scaling (for some engines)"
+      ],
+      "pricing_model": "Instance-hours, storage, I/O (some engines), backup storage, and data transfer.",
+      "pricing_notes": "Engine, instance size, storage type, and high-availability options heavily influence cost.",
+      "free_tier": {
+        "available": true,
+        "summary": "750 hours/month of db.t2.micro or db.t3.micro and 20 GB of storage for 12 months (selected engines).",
+        "limits": {
+          "Instance hours": "750 per month",
+          "Storage": "20 GB"
+        }
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/rds/",
+        "console": "https://console.aws.amazon.com/rds/home"
+      }
+    },
+    {
+      "id": "lambda",
+      "name": "AWS Lambda",
+      "category": "Compute",
+      "summary": "Serverless compute service that runs your code in response to events.",
+      "key_features": [
+        "Event-driven, serverless execution",
+        "Automatic scaling with concurrency controls",
+        "Integrations with many AWS services (API Gateway, S3, DynamoDB, etc.)"
+      ],
+      "pricing_model": "Serverless per request and GB-seconds of execution time.",
+      "pricing_notes": "Billed based on number of requests and compute time, with a generous free tier.",
+      "free_tier": {
+        "available": true,
+        "summary": "1M requests and 400,000 GB-seconds of compute per month (12-month free tier).",
+        "limits": {
+          "Requests per month": "1,000,000",
+          "Compute": "400,000 GB-seconds"
+        }
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/lambda/",
+        "console": "https://console.aws.amazon.com/lambda/home"
+      }
+    }
+  ]
+}

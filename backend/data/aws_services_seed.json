@@ -1,0 +1,663 @@
+{
+  "services": [
+    {
+      "id": "ec2",
+      "name": "Amazon EC2",
+      "category": "Compute",
+      "summary": "Resizable compute capacity in the cloud with full OS-level control.",
+      "key_features": [
+        "Virtual servers with many instance families",
+        "Auto Scaling and Load Balancing integration",
+        "On-Demand, Reserved, and Spot pricing models"
+      ],
+      "detailed_description": [
+        "Amazon Elastic Compute Cloud (Amazon EC2) provides scalable computing capacity in the AWS Cloud.",
+        "You can use Amazon EC2 to launch as many or as few virtual servers as you need, configure security and networking, and manage storage.",
+        "EC2 enables you to scale up or down to handle changes in requirements or spikes in popularity, reducing your need to forecast traffic."
+      ],
+      "pricing_model": "On-demand, reserved, and spot instance pricing by instance-hour/second.",
+      "pricing_notes": "You pay primarily for EC2 instance runtime (per second or per hour), attached EBS storage, and data transfer out of AWS. Long-running or predictable workloads can be significantly cheaper by using Savings Plans or Reserved Instances, while Spot Instances are ideal for fault-tolerant, interruptible workloads.",
+      "free_tier": {
+        "available": true,
+        "summary": "750 hours/month of t2.micro or t3.micro for 12 months (selected regions).",
+        "limits": {
+          "Instance hours": "750 per month"
+        }
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/ec2/",
+        "console": "https://console.aws.amazon.com/ec2/home"
+      },
+      "pricing_estimates": {
+        "example_scenarios": {
+          "Small dev server": "t3.small 24/7 in a common region is roughly a few tens of dollars/month.",
+          "Burstable test server": "t3.micro during work hours is often under $10/month."
+        },
+        "notes": "Actual pricing depends on region, OS, and commitments like Savings Plans."
+      }
+    },
+    {
+      "id": "s3",
+      "name": "Amazon S3",
+      "category": "Storage",
+      "summary": "Object storage for any amount of data.",
+      "key_features": [
+        "Durable, highly available object storage",
+        "Multiple storage classes (Standard, IA, Glacier)",
+        "Lifecycle policies and event notifications"
+      ],
+      "detailed_description": [
+        "Amazon Simple Storage Service (Amazon S3) is an object storage service that offers industry-leading scalability, data availability, security, and performance.",
+        "Customers of all sizes and industries can use Amazon S3 to store and protect any amount of data for a range of use cases, such as data lakes, websites, mobile applications, backup and restore, archive, enterprise applications, IoT devices, and big data analytics.",
+        "Amazon S3 provides management features so you can optimize, organize, and configure access to your data to meet your specific business, organizational, and compliance requirements."
+      ],
+      "pricing_model": "Per-GB-month stored, per request, and data transfer out.",
+      "pricing_notes": "S3 charges separately for data stored (per GB-month), requests (PUT/GET/LIST), and data transfer out of AWS. Different storage classes (Standard, Intelligent-Tiering, Glacier, etc.) optimize price for access patterns, and lifecycle policies can automatically move data to cheaper tiers over time.",
+      "free_tier": {
+        "available": true,
+        "summary": "5 GB of S3 Standard storage, 20,000 GET and 2,000 PUT requests for 12 months.",
+        "limits": {
+          "Storage": "5 GB",
+          "GET": "20,000 requests",
+          "PUT": "2,000 requests"
+        }
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/s3/",
+        "console": "https://s3.console.aws.amazon.com/s3/home"
+      },
+      "pricing_estimates": {
+        "example_scenarios": {
+          "Static website": "Tens of GB with low traffic is usually a few dollars/month.",
+          "Backup bucket": "Around 1 TB in an infrequent access class can often be under $10/month."
+        },
+        "notes": "Data transfer out and retrieval fees (for archival classes) can add cost."
+      }
+    },
+    {
+      "id": "rds",
+      "name": "Amazon RDS",
+      "category": "Database",
+      "summary": "Managed relational databases for MySQL, PostgreSQL, SQL Server, and more.",
+      "key_features": [
+        "Managed backups and automated patching",
+        "Multi-AZ deployments for high availability",
+        "Read replicas for read scaling (for some engines)"
+      ],
+      "detailed_description": [
+        "Amazon Relational Database Service (Amazon RDS) makes it easy to set up, operate, and scale a relational database in the cloud.",
+        "It provides cost-efficient and resizable capacity while automating time-consuming administration tasks such as hardware provisioning, database setup, patching, and backups.",
+        "It frees you to focus on your applications so you can give them the fast performance, high availability, security, and compatibility they need."
+      ],
+      "pricing_model": "Instance-hours, storage, I/O (some engines), backup storage, and data transfer.",
+      "pricing_notes": "RDS pricing depends on database engine, instance class, region, storage type (gp3, io1, magnetic), and high-availability options like Multi-AZ. Additional costs may apply for provisioned IOPS, backup storage beyond your free allocation, read replicas, and cross-AZ or cross-region data transfer.",
+      "free_tier": {
+        "available": true,
+        "summary": "750 hours/month of db.t2.micro or db.t3.micro and 20 GB of storage for 12 months (selected engines).",
+        "limits": {
+          "Instance hours": "750 per month",
+          "Storage": "20 GB"
+        }
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/rds/",
+        "console": "https://console.aws.amazon.com/rds/home"
+      }
+    },
+    {
+      "id": "lambda",
+      "name": "AWS Lambda",
+      "category": "Compute",
+      "summary": "Serverless compute service that runs your code in response to events.",
+      "key_features": [
+        "Event-driven, serverless execution",
+        "Automatic scaling with concurrency controls",
+        "Integrations with many AWS services (API Gateway, S3, DynamoDB, etc.)"
+      ],
+      "detailed_description": [
+        "AWS Lambda is a serverless, event-driven compute service that lets you run code for virtually any type of application or backend service without provisioning or managing servers.",
+        "You can trigger Lambda from over 200 AWS services and software as a service (SaaS) applications, and only pay for what you use.",
+        "Lambda automatically scales your application by running code in response to each trigger, scaling precisely with the size of the workload."
+      ],
+      "pricing_model": "Serverless per request and GB-seconds of execution time.",
+      "pricing_notes": "Lambda pricing is based on the number of requests and the compute time consumed, measured in GB-seconds. You choose a memory size and pay proportionally for execution time; short-lived functions may cost only fractions of a cent. Additional charges can apply for provisioned concurrency and for any downstream resources (like DynamoDB or S3) your function uses.",
+      "free_tier": {
+        "available": true,
+        "summary": "1M requests and 400,000 GB-seconds of compute per month (12-month free tier).",
+        "limits": {
+          "Requests per month": "1,000,000",
+          "Compute": "400,000 GB-seconds"
+        }
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/lambda/",
+        "console": "https://console.aws.amazon.com/lambda/home"
+      }
+    },
+    {
+      "id": "vpc",
+      "name": "Amazon VPC",
+      "category": "Networking",
+      "summary": "Logically isolated virtual network where you can launch AWS resources.",
+      "key_features": [
+        "Customizable IP ranges, subnets, and route tables",
+        "Security groups and network ACLs",
+        "VPN and Direct Connect integration"
+      ],
+      "detailed_description": [
+        "Amazon Virtual Private Cloud (Amazon VPC) gives you full control over your virtual networking environment, including resource placement, connectivity, and security.",
+        "Get started by setting up your VPC in the AWS service console. Then add resources to it such as Amazon Elastic Compute Cloud (EC2) and Amazon Relational Database Service (RDS) instances.",
+        "Define the connections between your VPCs and other AWS services, on-premises networks, and the internet."
+      ],
+      "pricing_model": "Most VPC components are free; you pay for NAT gateways, VPNs, and data transfer.",
+      "pricing_notes": "Creating and using VPCs, subnets, route tables, and security groups is free. You incur charges primarily for managed components such as NAT gateways, transit gateways, VPC endpoints (in some cases), VPN connections, and traffic that crosses Availability Zones or leaves AWS.",
+      "free_tier": {
+        "available": false
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/vpc/",
+        "console": "https://console.aws.amazon.com/vpc/home"
+      }
+    },
+    {
+      "id": "dynamodb",
+      "name": "Amazon DynamoDB",
+      "category": "Database",
+      "summary": "Fully managed NoSQL key-value and document database.",
+      "key_features": [
+        "Single-digit millisecond latency",
+        "On-demand and provisioned capacity modes",
+        "Global tables for multi-region replication"
+      ],
+      "detailed_description": [
+        "Amazon DynamoDB is a fully managed, serverless, key-value NoSQL database designed to run high-performance applications at any scale.",
+        "DynamoDB offers built-in security, continuous backups, automated multi-region replication, in-memory caching, and data export tools.",
+        "It is designed to handle internet-scale applications that require single-digit millisecond latency."
+      ],
+      "pricing_model": "Read/write capacity (or on-demand), storage, and optional features like global tables.",
+      "pricing_notes": "DynamoDB pricing is driven by read/write capacity (provisioned or on-demand), data storage, and optional features such as DynamoDB Streams, on-demand backups, point-in-time recovery, and global tables. Designing efficient access patterns and using on-demand mode for spiky workloads can help control costs.",
+      "free_tier": {
+        "available": true,
+        "summary": "25 GB of storage and up to 25 WCUs and RCUs.",
+        "limits": {
+          "Storage": "25 GB"
+        }
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/dynamodb/",
+        "console": "https://console.aws.amazon.com/dynamodb/home"
+      }
+    },
+    {
+      "id": "cloudfront",
+      "name": "Amazon CloudFront",
+      "category": "Networking",
+      "summary": "Global content delivery network (CDN) with edge locations worldwide.",
+      "key_features": [
+        "Low-latency content delivery",
+        "Integration with S3, EC2, and custom origins",
+        "Built-in DDoS protection with AWS Shield Standard"
+      ],
+      "detailed_description": [
+        "Amazon CloudFront is a content delivery network (CDN) service built for high performance, security, and developer convenience.",
+        "It securely delivers data, videos, applications, and APIs to customers globally with low latency and high transfer speeds.",
+        "CloudFront is integrated with AWS – both physical locations that are directly connected to the AWS global infrastructure, as well as other AWS services."
+      ],
+      "pricing_model": "Data transfer out, HTTP/HTTPS requests, and optional features.",
+      "pricing_notes": "CloudFront charges for data transfer out to the internet, HTTP/HTTPS requests, and optional features such as real-time logs or field-level encryption. Prices vary by region (edge location) and traffic volume, with lower per-GB rates at higher usage tiers and when you combine origin services like S3 and CloudFront.",
+      "free_tier": {
+        "available": true,
+        "summary": "1 TB data transfer out, 10M HTTP/HTTPS requests, and more for 12 months.",
+        "limits": {
+          "Data transfer out": "1 TB",
+          "Requests": "10M HTTP/HTTPS"
+        }
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/cloudfront/",
+        "console": "https://console.aws.amazon.com/cloudfront/home"
+      }
+    },
+    {
+      "id": "iam",
+      "name": "AWS Identity and Access Management (IAM)",
+      "category": "Security",
+      "summary": "Fine-grained access control for AWS resources.",
+      "key_features": [
+        "Users, groups, and roles",
+        "JSON-based IAM policies",
+        "Integration with AWS Organizations and STS"
+      ],
+      "detailed_description": [
+        "AWS Identity and Access Management (IAM) securely manages identities and access to AWS services and resources.",
+        "You can create and manage AWS users and groups, and use permissions to allow and deny their access to AWS resources.",
+        "IAM is a feature of your AWS account offered at no additional charge."
+      ],
+      "pricing_model": "No additional cost; you pay for the AWS resources you use.",
+      "pricing_notes": "IAM has no direct cost—there are no per-user or per-policy fees. Instead, you pay only for the AWS resources your identities access. Good IAM design (least privilege, role-based access) can reduce accidental overuse and indirectly help control your AWS bill.",
+      "free_tier": {
+        "available": true,
+        "summary": "IAM is always free.",
+        "limits": {}
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/iam/",
+        "console": "https://console.aws.amazon.com/iam/home"
+      }
+    },
+    {
+      "id": "sagemaker",
+      "name": "Amazon SageMaker",
+      "category": "AI/ML",
+      "summary": "Managed service for building, training, and deploying machine learning models.",
+      "key_features": [
+        "Managed notebooks and training infrastructure",
+        "Built-in algorithms and AutoML",
+        "MLOps features like Pipelines and Model Registry"
+      ],
+      "detailed_description": [
+        "Amazon SageMaker is a fully managed service that provides every developer and data scientist with the ability to build, train, and deploy machine learning (ML) models quickly.",
+        "SageMaker removes the heavy lifting from each step of the machine learning process to make it easier to develop high quality models.",
+        "It provides all of the components used for machine learning in a single toolset so models can get to production faster with much less effort and at lower cost."
+      ],
+      "pricing_model": "Instance-hours for notebooks, training, and endpoints, plus data processing and storage.",
+      "pricing_notes": "SageMaker costs are based on the instance types and hours used for notebooks, training jobs, batch transforms, and deployed endpoints, along with underlying storage and data processing. Additional managed features such as SageMaker Studio, Pipelines, and Clarify can add incremental charges but often reduce the undifferentiated heavy lifting of building ML platforms.",
+      "free_tier": {
+        "available": true,
+        "summary": "Limited hours of t2.medium/t3.medium notebooks and training instances.",
+        "limits": {}
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/sagemaker/",
+        "console": "https://console.aws.amazon.com/sagemaker/home"
+      }
+    },
+    {
+      "id": "eks",
+      "name": "Amazon EKS",
+      "category": "Containers",
+      "summary": "Managed Kubernetes control plane for running containerized workloads.",
+      "key_features": [
+        "Highly available managed control plane",
+        "Integration with EC2, Fargate, and ECR",
+        "Built-in security integrations with IAM and VPC"
+      ],
+      "detailed_description": [
+        "Amazon Elastic Kubernetes Service (Amazon EKS) is a managed service that you can use to run Kubernetes on AWS without needing to install, operate, and maintain your own Kubernetes control plane or nodes.",
+        "Kubernetes is an open-source system for automating the deployment, scaling, and management of containerized applications.",
+        "Amazon EKS runs Kubernetes control plane instances across multiple Availability Zones to ensure high availability."
+      ],
+      "pricing_model": "Per-cluster control plane fee plus underlying compute, storage, and data transfer.",
+      "pricing_notes": "EKS pricing includes a per-cluster control plane fee in most regions, plus the cost of worker nodes (EC2 or Fargate), attached storage, and data transfer. Consolidating workloads onto fewer, well-utilized clusters and right-sizing node groups can significantly affect overall cluster cost.",
+      "free_tier": {
+        "available": false
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/eks/",
+        "console": "https://console.aws.amazon.com/eks/home"
+      }
+    },
+    {
+      "id": "ecs",
+      "name": "Amazon ECS",
+      "category": "Containers",
+      "summary": "Fully managed container orchestration service.",
+      "key_features": [
+        "Run containers without managing control plane",
+        "Fargate serverless compute option",
+        "Deep integration with AWS services"
+      ],
+      "detailed_description": [
+        "Amazon Elastic Container Service (Amazon ECS) is a fully managed container orchestration service that helps you easily deploy, manage, and scale containerized applications.",
+        "It deeply integrates with the rest of the AWS platform to provide a secure and easy-to-use solution for running container workloads in the cloud.",
+        "You can run your containers on a serverless infrastructure that is managed by Amazon ECS by launching your services or tasks on AWS Fargate."
+      ],
+      "pricing_model": "Pay for EC2 instances or Fargate vCPU/memory used.",
+      "pricing_notes": "ECS itself is free; you pay for the resources (EC2 instances or Fargate tasks) your containers use. Fargate pricing is based on vCPU and memory resources reserved for your tasks.",
+      "free_tier": {
+        "available": false
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/ecs/",
+        "console": "https://console.aws.amazon.com/ecs/home"
+      }
+    },
+    {
+      "id": "aurora",
+      "name": "Amazon Aurora",
+      "category": "Database",
+      "summary": "High-performance managed relational database compatible with MySQL and PostgreSQL.",
+      "key_features": [
+        "Up to 5x throughput of standard MySQL",
+        "Auto-scaling storage up to 128TB",
+        "Serverless v2 for instant scaling"
+      ],
+      "detailed_description": [
+        "Amazon Aurora is a modern relational database service. It offers performance and high availability at scale with fully open source MySQL- and PostgreSQL-compatible editions.",
+        "Aurora features a distributed, fault-tolerant, self-healing storage system that auto-scales up to 128TB per database instance.",
+        "It delivers high performance and availability with up to 15 low-latency read replicas, point-in-time recovery, continuous backup to Amazon S3, and replication across three Availability Zones."
+      ],
+      "pricing_model": "Instance-hours (or ACUs for Serverless), storage, and I/O.",
+      "pricing_notes": "Aurora charges for database instance hours (or Aurora Capacity Units for Serverless), storage (per GB-month), and I/O requests. Aurora Standard and I/O-Optimized editions offer trade-offs between storage/IO costs.",
+      "free_tier": {
+        "available": false
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/",
+        "console": "https://console.aws.amazon.com/rds/home"
+      }
+    },
+    {
+      "id": "elasticache",
+      "name": "Amazon ElastiCache",
+      "category": "Database",
+      "summary": "Fully managed in-memory caching service supporting Redis and Memcached.",
+      "key_features": [
+        "Sub-millisecond latency",
+        "Fully managed Redis and Memcached",
+        "Multi-AZ with auto-failover"
+      ],
+      "detailed_description": [
+        "Amazon ElastiCache is a fully managed, in-memory caching service supporting flexible, real-time use cases.",
+        "You can use it for caching, which accelerates application and database performance, or as a primary data store for use cases that don't require durability like session stores, gaming leaderboards, streaming, and analytics.",
+        "ElastiCache is compatible with Redis and Memcached."
+      ],
+      "pricing_model": "Node-hours and backup storage.",
+      "pricing_notes": "Pricing is based on the node type and number of nodes. Serverless pricing is based on data stored and data processed (ECPU).",
+      "free_tier": {
+        "available": true,
+        "summary": "750 hours of cache.t2.micro or cache.t3.micro node usage per month for 12 months.",
+        "limits": {
+          "Node hours": "750 per month"
+        }
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/elasticache/",
+        "console": "https://console.aws.amazon.com/elasticache/home"
+      }
+    },
+    {
+      "id": "sqs",
+      "name": "Amazon SQS",
+      "category": "App Integration",
+      "summary": "Fully managed message queuing service.",
+      "key_features": [
+        "Standard and FIFO queues",
+        "Serverless and highly scalable",
+        "Decouples microservices"
+      ],
+      "detailed_description": [
+        "Amazon Simple Queue Service (SQS) is a fully managed message queuing service that enables you to decouple and scale microservices, distributed systems, and serverless applications.",
+        "SQS eliminates the complexity and overhead associated with managing and operating message oriented middleware, and empowers developers to focus on differentiating work.",
+        "Using SQS, you can send, store, and receive messages between software components at any volume, without losing messages or requiring other services to be available."
+      ],
+      "pricing_model": "Per API request.",
+      "pricing_notes": "Pay only for what you use. First 1 million requests per month are free. Charges apply for requests, data transfer, and optional features like FIFO.",
+      "free_tier": {
+        "available": true,
+        "summary": "1 million requests per month (always free).",
+        "limits": {
+          "Requests": "1,000,000 per month"
+        }
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/sqs/",
+        "console": "https://console.aws.amazon.com/sqs/home"
+      }
+    },
+    {
+      "id": "sns",
+      "name": "Amazon SNS",
+      "category": "App Integration",
+      "summary": "Fully managed Pub/Sub messaging service.",
+      "key_features": [
+        "A2A and A2P messaging",
+        "High throughput and reliability",
+        "SMS, Email, and Mobile Push support"
+      ],
+      "detailed_description": [
+        "Amazon Simple Notification Service (Amazon SNS) is a fully managed messaging service for both application-to-application (A2A) and application-to-person (A2P) communication.",
+        "The A2A pub/sub functionality provides topics for high-throughput, push-based, many-to-many messaging between distributed systems, microservices, and event-driven serverless applications.",
+        "The A2P functionality enables you to send messages to users at scale via SMS, mobile push, and email."
+      ],
+      "pricing_model": "Per API request and delivery.",
+      "pricing_notes": "Pay for API requests and message deliveries. Pricing varies by endpoint type (HTTP, Email, SMS, etc.).",
+      "free_tier": {
+        "available": true,
+        "summary": "1 million pub/sub requests per month (always free), plus 1,000 email deliveries.",
+        "limits": {
+          "Requests": "1,000,000 per month"
+        }
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/sns/",
+        "console": "https://console.aws.amazon.com/sns/home"
+      }
+    },
+    {
+      "id": "kinesis",
+      "name": "Amazon Kinesis Data Streams",
+      "category": "Analytics",
+      "summary": "Serverless streaming data service.",
+      "key_features": [
+        "Real-time data ingestion",
+        "On-demand and provisioned modes",
+        "Integration with Lambda, Firehose, etc."
+      ],
+      "detailed_description": [
+        "Amazon Kinesis Data Streams is a serverless streaming data service that makes it easy to capture, process, and store data streams at any scale.",
+        "You can use Kinesis Data Streams to collect and process large streams of data records in real time.",
+        "You can create data-processing applications, known as Kinesis Data Streams applications."
+      ],
+      "pricing_model": "Shard hours and PUT payload units (Provisioned) or data processed (On-demand).",
+      "pricing_notes": "On-demand mode charges per GB of data written and read. Provisioned mode charges per shard hour and PUT payload units.",
+      "free_tier": {
+        "available": false
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/streams/",
+        "console": "https://console.aws.amazon.com/kinesis/home"
+      }
+    },
+    {
+      "id": "redshift",
+      "name": "Amazon Redshift",
+      "category": "Analytics",
+      "summary": "Fully managed, petabyte-scale data warehouse.",
+      "key_features": [
+        "Columnar storage for fast analytics",
+        "Serverless option available",
+        "Data sharing across clusters"
+      ],
+      "detailed_description": [
+        "Amazon Redshift is a fully managed, petabyte-scale data warehouse service in the cloud.",
+        "You can start with just a few hundred gigabytes of data and scale to a petabyte or more.",
+        "This enables you to use your data to acquire new insights for your business and customers."
+      ],
+      "pricing_model": "Node hours (Provisioned) or RPU hours (Serverless).",
+      "pricing_notes": "Pay for compute node hours and backup storage. Serverless charges for Redshift Processing Units (RPUs) used.",
+      "free_tier": {
+        "available": true,
+        "summary": "2-month free trial of DC2.large node (provisioned) or $300 credit for Serverless.",
+        "limits": {
+          "Trial": "2 months"
+        }
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/redshift/",
+        "console": "https://console.aws.amazon.com/redshift/home"
+      }
+    },
+    {
+      "id": "glue",
+      "name": "AWS Glue",
+      "category": "Analytics",
+      "summary": "Serverless data integration service (ETL).",
+      "key_features": [
+        "Visual and code-based ETL",
+        "Data Catalog for metadata",
+        "Serverless execution"
+      ],
+      "detailed_description": [
+        "AWS Glue is a serverless data integration service that makes it easy to discover, prepare, and combine data for analytics, machine learning, and application development.",
+        "AWS Glue provides all of the capabilities needed for data integration so that you can start analyzing your data and putting it to use in minutes instead of months.",
+        "It includes a Data Catalog to store metadata about data sources, transforms, and targets."
+      ],
+      "pricing_model": "DPU-hours for jobs and crawlers.",
+      "pricing_notes": "Charged by DPU-hour (Data Processing Unit) with a 1-minute minimum for most job types. Data Catalog storage and requests are charged separately.",
+      "free_tier": {
+        "available": true,
+        "summary": "1 million catalog objects and 1 million requests per month (always free).",
+        "limits": {
+          "Catalog objects": "1,000,000"
+        }
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/glue/",
+        "console": "https://console.aws.amazon.com/glue/home"
+      }
+    },
+    {
+      "id": "stepfunctions",
+      "name": "AWS Step Functions",
+      "category": "App Integration",
+      "summary": "Serverless visual workflow orchestration service.",
+      "key_features": [
+        "Visual workflow designer",
+        "Integrates with over 200 AWS services",
+        "Built-in error handling and retry logic"
+      ],
+      "detailed_description": [
+        "AWS Step Functions is a visual workflow service that helps developers use AWS services to build distributed applications, automate processes, orchestrate microservices, and create data and machine learning (ML) pipelines.",
+        "You can create workflows that process and publish machine learning models.",
+        "You can control AWS services, such as AWS Lambda, AWS Glue, and Amazon SageMaker, from your workflows."
+      ],
+      "pricing_model": "Per state transition.",
+      "pricing_notes": "Pricing is based on the number of state transitions. Standard workflows are charged per transition, while Express workflows are charged by execution time and memory.",
+      "free_tier": {
+        "available": true,
+        "summary": "4,000 state transitions per month (always free).",
+        "limits": {
+          "State transitions": "4,000 per month"
+        }
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/step-functions/",
+        "console": "https://console.aws.amazon.com/states/home"
+      }
+    },
+    {
+      "id": "route53",
+      "name": "Amazon Route 53",
+      "category": "Networking",
+      "summary": "Scalable domain name system (DNS) web service.",
+      "key_features": [
+        "Domain registration and DNS management",
+        "Health checks and failover routing",
+        "Global traffic management"
+      ],
+      "detailed_description": [
+        "Amazon Route 53 is a highly available and scalable cloud Domain Name System (DNS) web service.",
+        "It is designed to give developers and businesses an extremely reliable and cost effective way to route end users to Internet applications by translating names like www.example.com into the numeric IP addresses like 192.0.2.1 that computers use to connect to each other.",
+        "Amazon Route 53 is fully compliant with IPv6 as well."
+      ],
+      "pricing_model": "Per hosted zone and per query.",
+      "pricing_notes": "You pay for managing hosted zones (per zone/month) and for the number of DNS queries answered. Health checks and domain registration are charged separately.",
+      "free_tier": {
+        "available": false
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/route53/",
+        "console": "https://console.aws.amazon.com/route53/home"
+      }
+    },
+    {
+      "id": "apigateway",
+      "name": "Amazon API Gateway",
+      "category": "App Integration",
+      "summary": "Fully managed service for creating, publishing, maintaining, monitoring, and securing APIs.",
+      "key_features": [
+        "REST, HTTP, and WebSocket APIs",
+        "Traffic management and throttling",
+        "Authentication and authorization support"
+      ],
+      "detailed_description": [
+        "Amazon API Gateway is a fully managed service that makes it easy for developers to create, publish, maintain, monitor, and secure APIs at any scale.",
+        "APIs act as the 'front door' for applications to access data, business logic, or functionality from your backend services.",
+        "Using API Gateway, you can create RESTful APIs and WebSocket APIs that enable real-time two-way communication applications."
+      ],
+      "pricing_model": "Per API call and data transfer out.",
+      "pricing_notes": "Pricing depends on the API type (REST, HTTP, WebSocket) and the number of API calls. Data transfer out and caching are charged separately.",
+      "free_tier": {
+        "available": true,
+        "summary": "1 million REST API calls, 1 million HTTP API calls, and 1 million messages for WebSocket APIs per month for 12 months.",
+        "limits": {
+          "REST API calls": "1,000,000 per month",
+          "HTTP API calls": "1,000,000 per month"
+        }
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/apigateway/",
+        "console": "https://console.aws.amazon.com/apigateway/home"
+      }
+    },
+    {
+      "id": "eventbridge",
+      "name": "Amazon EventBridge",
+      "category": "App Integration",
+      "summary": "Serverless event bus that connects applications using data from your own apps, SaaS apps, and AWS services.",
+      "key_features": [
+        "Event filtering and routing",
+        "Schema registry",
+        "Integration with SaaS applications"
+      ],
+      "detailed_description": [
+        "Amazon EventBridge is a serverless event bus service that makes it easy to connect your applications with data from a variety of sources.",
+        "EventBridge delivers a stream of real-time data from your own applications, Software-as-a-Service (SaaS) applications, and AWS services to targets such as AWS Lambda functions, HTTP invocation endpoints using API destinations, or event buses in other AWS accounts.",
+        "EventBridge simplifies the process of building event-driven architectures."
+      ],
+      "pricing_model": "Per event published.",
+      "pricing_notes": "You pay for events published to your event bus. Events from AWS services are free. Optional features like Schema Registry and API Destinations have their own pricing.",
+      "free_tier": {
+        "available": true,
+        "summary": "100,000 events per month on custom event buses (always free).",
+        "limits": {
+          "Events": "100,000 per month"
+        }
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/eventbridge/",
+        "console": "https://console.aws.amazon.com/events/home"
+      }
+    },
+    {
+      "id": "cloudformation",
+      "name": "AWS CloudFormation",
+      "category": "Management",
+      "summary": "Model and provision all your cloud infrastructure resources.",
+      "key_features": [
+        "Infrastructure as Code (IaC)",
+        "Drift detection",
+        "StackSets for multi-account management"
+      ],
+      "detailed_description": [
+        "AWS CloudFormation lets you model, provision, and manage AWS and third-party resources by treating infrastructure as code.",
+        "You can use CloudFormation to create and provision all the resources for your applications in your cloud environment.",
+        "It allows you to use a simple text file to model and provision, in an automated and secure manner, all the resources needed for your applications across all regions and accounts."
+      ],
+      "pricing_model": "Free for standard resource providers; pay for resources created.",
+      "pricing_notes": "CloudFormation itself is generally free. You pay for the AWS resources (EC2, S3, etc.) created by your stacks. Charges apply when using managed resource providers or StackSets.",
+      "free_tier": {
+        "available": true,
+        "summary": "1,000 handler operations per month per account (always free).",
+        "limits": {
+          "Handler operations": "1,000 per month"
+        }
+      },
+      "links": {
+        "docs": "https://docs.aws.amazon.com/cloudformation/",
+        "console": "https://console.aws.amazon.com/cloudformation/home"
+      }
+    }
+  ]
+}

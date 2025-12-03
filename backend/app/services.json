@@ -1,0 +1,167 @@
+[
+  {
+    "id": "ec2",
+    "name": "Amazon EC2",
+    "category": "Compute",
+    "description": "Resizable compute capacity in the cloud, allowing you to run virtual servers.",
+    "key_features": [
+      "On-demand, Reserved, and Spot Instances",
+      "Auto Scaling and Elastic Load Balancing integration",
+      "Wide range of instance types for different workloads"
+    ],
+    "free_tier_eligible": true,
+    "pricing_notes": "Free tier includes 750 hours per month of t2.micro or t3.micro for 12 months.",
+    "official_doc_url": "https://docs.aws.amazon.com/ec2/",
+    "extended_pricing_notes": "Pricing is based on instance type, region, operating system, and usage model (On-Demand, Reserved, or Spot). Additional charges may apply for storage, data transfer, and optional features like dedicated hosts."
+  },
+  {
+    "id": "lambda",
+    "name": "AWS Lambda",
+    "category": "Compute",
+    "description": "Serverless compute service that lets you run code without provisioning or managing servers.",
+    "key_features": [
+      "Automatic scaling based on demand",
+      "Pay-per-use with 1 ms granularity",
+      "Integrations with many AWS services via triggers"
+    ],
+    "free_tier_eligible": true,
+    "pricing_notes": "Free tier includes 1M requests and 400,000 GB-seconds of compute time per month.",
+    "official_doc_url": "https://docs.aws.amazon.com/lambda/",
+    "extended_pricing_notes": "Pricing is based on the number of requests and compute duration (GB-seconds). Additional costs may apply for data transfer and other AWS services your function interacts with. Provisioned concurrency and extensions can also impact pricing."
+  },
+  {
+    "id": "s3",
+    "name": "Amazon S3",
+    "category": "Storage",
+    "description": "Object storage service built for storing and retrieving any amount of data from anywhere.",
+    "key_features": [
+      "High durability (11 9's)",
+      "Multiple storage classes and lifecycle policies",
+      "Fine-grained access control with IAM and bucket policies"
+    ],
+    "free_tier_eligible": true,
+    "pricing_notes": "Free tier includes 5 GB of Standard storage, 20,000 GET and 2,000 PUT requests.",
+    "official_doc_url": "https://docs.aws.amazon.com/s3/",
+    "extended_pricing_notes": "Pricing is based on storage class, data volume, number of requests, and data transfer out. Additional charges may apply for replication, lifecycle transitions, and features like S3 Intelligent-Tiering."
+  },
+  {
+    "id": "rds",
+    "name": "Amazon RDS",
+    "category": "Databases",
+    "description": "Managed relational database service supporting engines like MySQL, PostgreSQL, and SQL Server.",
+    "key_features": [
+      "Automated backups and snapshots",
+      "Multi-AZ deployments for high availability",
+      "Read replicas for scaling read workloads"
+    ],
+    "free_tier_eligible": true,
+    "pricing_notes": "Free tier includes 750 hours of db.t2.micro or db.t3.micro and 20 GB of storage for 12 months.",
+    "official_doc_url": "https://docs.aws.amazon.com/rds/",
+    "extended_pricing_notes": "Pricing depends on database engine, instance class, storage type and size, and region. Additional charges apply for backup storage beyond the free allocation, I/O operations, and data transfer."
+  },
+  {
+    "id": "dynamodb",
+    "name": "Amazon DynamoDB",
+    "category": "Databases",
+    "description": "Fully managed NoSQL key-value and document database that delivers single-digit millisecond performance.",
+    "key_features": [
+      "Serverless and fully managed",
+      "Automatic scaling of throughput and storage",
+      "Global tables for multi-region, multi-master replication"
+    ],
+    "free_tier_eligible": true,
+    "pricing_notes": "Free tier includes 25 GB of storage and up to 25 provisioned WCUs and RCUs.",
+    "official_doc_url": "https://docs.aws.amazon.com/dynamodb/",
+    "extended_pricing_notes": "Pricing is based on read/write capacity (provisioned or on-demand), data storage, data transfer, and optional features like global tables and DynamoDB Streams."
+  },
+  {
+    "id": "vpc",
+    "name": "Amazon VPC",
+    "category": "Networking",
+    "description": "Logically isolated virtual network dedicated to your AWS account.",
+    "key_features": [
+      "Customizable IP address ranges and subnets",
+      "Security groups and network ACLs",
+      "Integration with VPN and AWS Direct Connect"
+    ],
+    "free_tier_eligible": false,
+    "pricing_notes": "Many VPC components are free, but you pay for NAT gateways, VPN connections, and traffic across AZs.",
+    "official_doc_url": "https://docs.aws.amazon.com/vpc/",
+    "extended_pricing_notes": "There is no additional charge for creating and using VPCs themselves. Costs are associated with certain components such as NAT gateways, VPN connections, traffic mirroring, and inter-AZ data transfer."
+  },
+  {
+    "id": "cloudfront",
+    "name": "Amazon CloudFront",
+    "category": "Networking",
+    "description": "Content delivery network (CDN) that securely delivers data, videos, applications, and APIs.",
+    "key_features": [
+      "Global edge network for low-latency delivery",
+      "Integration with S3, EC2, and custom origins",
+      "Built-in DDoS protection with AWS Shield Standard"
+    ],
+    "free_tier_eligible": true,
+    "pricing_notes": "Free tier includes 1 TB of data transfer out, 10M HTTP/HTTPS requests, and more for 12 months.",
+    "official_doc_url": "https://docs.aws.amazon.com/cloudfront/",
+    "extended_pricing_notes": "Pricing is based on data transfer out to the internet, HTTP/HTTPS requests, and additional features like invalidation requests and field-level encryption. Regional data transfer rates vary."
+  },
+  {
+    "id": "sagemaker",
+    "name": "Amazon SageMaker",
+    "category": "AI/ML",
+    "description": "Fully managed service for building, training, and deploying machine learning models at scale.",
+    "key_features": [
+      "Managed Jupyter notebook environments",
+      "Built-in algorithms and AutoML capabilities",
+      "Fully managed training and deployment infrastructure"
+    ],
+    "free_tier_eligible": true,
+    "pricing_notes": "Free tier includes limited hours of t2.medium or t3.medium notebook usage and ml.t2.medium training/hosting.",
+    "official_doc_url": "https://docs.aws.amazon.com/sagemaker/",
+    "extended_pricing_notes": "Pricing is based on the type and number of instances used for notebooks, training, and endpoints, as well as data processing and storage. Additional costs may apply for SageMaker Studio, Pipelines, and other advanced features."
+  },
+  {
+    "id": "rekognition",
+    "name": "Amazon Rekognition",
+    "category": "AI/ML",
+    "description": "Image and video analysis service that can detect objects, people, text, and more.",
+    "key_features": [
+      "Object and scene detection",
+      "Facial analysis and recognition",
+      "Text detection in images and videos"
+    ],
+    "free_tier_eligible": true,
+    "pricing_notes": "Free tier includes a limited number of images and minutes of video analysis per month.",
+    "official_doc_url": "https://docs.aws.amazon.com/rekognition/",
+    "extended_pricing_notes": "Pricing is based on the number of images or minutes of video processed and the specific APIs used (e.g., label detection, face comparison, text detection). Separate pricing tiers apply for real-time and stored video analysis."
+  },
+  {
+    "id": "iam",
+    "name": "AWS Identity and Access Management (IAM)",
+    "category": "Security",
+    "description": "Service for securely controlling access to AWS services and resources.",
+    "key_features": [
+      "Fine-grained permissions using IAM policies",
+      "Support for users, groups, and roles",
+      "Integration with AWS Organizations and STS"
+    ],
+    "free_tier_eligible": true,
+    "pricing_notes": "IAM is offered at no additional charge.",
+    "official_doc_url": "https://docs.aws.amazon.com/iam/",
+    "extended_pricing_notes": "IAM itself has no direct cost. You may incur charges for AWS resources that IAM users and roles access. Features like IAM Access Analyzer may be included or charged as part of related services."
+  },
+  {
+    "id": "guardduty",
+    "name": "Amazon GuardDuty",
+    "category": "Security",
+    "description": "Threat detection service that continuously monitors for malicious or unauthorized behavior.",
+    "key_features": [
+      "Machine learning-based anomaly detection",
+      "Integration with CloudTrail, VPC Flow Logs, and DNS logs",
+      "Continuous security findings and alerts"
+    ],
+    "free_tier_eligible": true,
+    "pricing_notes": "Free trial for 30 days; after that, pricing is based on analyzed event volumes.",
+    "official_doc_url": "https://docs.aws.amazon.com/guardduty/",
+    "extended_pricing_notes": "Pricing is based on the volume of AWS CloudTrail events, VPC Flow Logs, and DNS logs analyzed. After the 30-day free trial, ongoing charges apply per GB of data analyzed, with volume-based tiering."
+  }
+]
