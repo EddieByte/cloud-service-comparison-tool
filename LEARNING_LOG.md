@@ -6,3 +6,4 @@ Use this file to track your daily progress, things you've learned, or code you'v
 
 | Date | Activity/Learning |
 |------|-------------------|
+| 2026-01-05 | Verified the commit helper script works. |
